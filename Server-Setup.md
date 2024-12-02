@@ -122,7 +122,53 @@ sudo apt install git tmux vim htop curl wget rsync build-essential
 
 ---
 
-## 8. Verification After Reboot
+## 8. Adding Node-RED to the Server Setup
+
+#### 1. **Node-RED Installation**
+- Installed Node-RED on the server using the official Pi install script:
+  ```bash
+  bash <(curl -sL https://raw.githubusercontent.com/node-red/linux-installers/master/deb/update-nodejs-and-nodered)
+  ```
+- Node.js version installed: `20.x` (or latest LTS recommended by the script).
+- Note: `nvm` was removed to allow Node-RED to run as a system service.
+- Resulting settings file location:
+  - `/home/op/.node-red/settings.js`
+
+---
+
+#### 2. **Configuring Node-RED Projects**
+- Created a new project through the Node-RED web UI named *Every-Heart*
+- Specified an encryption key for the credentials file, stored securely in a password manager.
+
+---
+
+#### 3. **Associating the Project with GitHub**
+- Generated a deploy key specific to the Node-RED project:
+  ```bash
+  ssh-keygen -t ed25519 -f ~/.ssh/nodered_deploy_key -C "nodered-deploy-key"
+  ```
+- Added the public key to the GitHub repository as a deploy key with **read/write** access.
+- Updated the SSH config to handle multiple keys:
+  ```plaintext
+  Host github-nodered
+      HostName github.com
+      IdentityFile ~/.ssh/nodered_deploy_key
+      User git
+  ```
+- Set the project’s remote URL to use the `github-nodered` alias:
+  ```bash
+  git remote set-url origin git@github-nodered:Every-Heart/nodered-project
+  ```
+
+---
+
+#### 4. **Adjusting Workflow Mode**
+- By default, Node-RED committed all changes automatically due to the global workflow setting.
+- Updated the workflow mode to **manual** via the Node-RED web UI:
+  - Navigated to **Menu (☰)** > **Settings** > **Git config** > **Workflow**.
+  - Set workflow to **Manual** globally.
+
+## 9. Verification After Reboot
 
 Restarted the laptop to ensure all services started automatically:
 ```bash
