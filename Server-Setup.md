@@ -168,7 +168,15 @@ sudo apt install git tmux vim htop curl wget rsync build-essential
   - Navigated to **Menu (☰)** > **Settings** > **Git config** > **Workflow**.
   - Set workflow to **Manual** globally.
 
-## 9. Verification After Reboot
+## 9. Install InfluxDB
+
+## 10. Install Grafana
+
+- following these instructions: https://grafana.com/docs/grafana/latest/setup-grafana/installation/debian/
+- configuration: 
+  - https://grafana.com/docs/grafana/latest/setup-grafana/start-restart-grafana/
+
+## 11. Verification After Reboot
 
 Restarted the laptop to ensure all services started automatically:
 ```bash
