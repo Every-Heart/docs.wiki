@@ -4,7 +4,9 @@ Welcome to the docs wiki!
 
 
 
-## HDMI Matrix - Setup
+## HDMI Matrix
+
+### Hardware Setup
 
 **Inputs:**
 
@@ -18,3 +20,22 @@ Welcome to the docs wiki!
 * A: Beamer vorne  
 * B: Dschungel  
 * C: Stadt  
+
+### MQTT Message format
+
+8 Outputs (A-H) mapped to 8 Inputs (1-8). 
+
+Example Payload: 
+
+```
+{
+  "A":1,
+  "B":2,
+  "C":3,
+  "D":4,
+  "E":5,
+  "F":6,
+  "G":7,
+  "H":8
+}
+```
