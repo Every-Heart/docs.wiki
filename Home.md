@@ -2,6 +2,8 @@
 
 ![blockuebersicht](https://github.com/user-attachments/assets/af24dfce-ce68-4c0f-ac47-5f0a1f779831)
 
+[blockuebersicht.pdf](https://github.com/user-attachments/files/19458361/blockuebersicht.pdf)
+
 
 ## HDMI Matrix
 
