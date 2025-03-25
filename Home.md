@@ -1,7 +1,6 @@
-Welcome to the docs wiki!
+# Every Heart - Technische Dokumentation
 
-
-
+![blockuebersicht](https://github.com/user-attachments/assets/af24dfce-ce68-4c0f-ac47-5f0a1f779831)
 
 
 ## HDMI Matrix
